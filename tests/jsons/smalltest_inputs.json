@@ -1,9 +1,9 @@
 {
   "Quality.sample": "smalltest",
-  "Quality.bam": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/tests_dataset/smallest/bam/sample.bam",
-  "Quality.bamIndex": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/tests_dataset/smallest/bam/sample.bam.bai",
-  "Quality.outDir": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/toto",
-  "Quality.refFasta": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/tests_dataset/smallest/fasta/chr.fa",
-  "Quality.refDict": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/tests_dataset/smallest/fasta/chr.dict",
-  "Quality.targetBed": "/data/work/CHUUMI/felix/pipelines/MobiDL_v2/tests_dataset/smallest/bed/test.bed"
+  "Quality.bam": "REPLACE/smallest/bam/sample.bam",
+  "Quality.bamIndex": "REPLACE/smallest/bam/sample.bam.bai",
+  "Quality.outDir": "/path/to/anotherDir/",
+  "Quality.refFasta": "REPLACE/smallest/fasta/chr.fa",
+  "Quality.refDict": "REPLACE/smallest/fasta/chr.dict",
+  "Quality.targetBed": "REPLACE/smallest/bed/test.bed"
 }
