@@ -10,3 +10,10 @@
   stdout:
     contains:
       - "workflow finished with status 'Succeeded'"
+  files:
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/smalltest_bedcov.bed
+      md5sum: 9fdcbf1fed9252c2e90979f53647be9d
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/smalltest_coverage.bed
+      md5sum: 41406f88a4669895aff1874e3a2fede5
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/smalltest_coverage.tsv
+      md5sum: 7624186cd1186d07879437ff043a284f

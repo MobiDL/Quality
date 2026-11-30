@@ -1,0 +1,20 @@
+# /!\ Before running tests: isolate task in 'temp.wdl'
+# /!\ For 'special' tests to work, have to use 'pytest --kwd --basetemp=/tmp'
+
+- name: Quality WDL syntax
+  tags:
+    - syntax
+    - quality
+    - wdl
+  command: womtool validate Quality.wdl
+  stdout:
+    contains:
+      - "Success!"
+
+- name: Quality sprocket syntax
+  tags:
+    - syntax
+    - quality
+    - sprocket
+  command: sprocket check --lint --hide-warnings Quality.wdl
+  exit_code: 0

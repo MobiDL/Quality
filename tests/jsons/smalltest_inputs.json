@@ -1,9 +1,9 @@
 {
   "Quality.sample": "smalltest",
-  "Quality.bam": "REPLACE/smallest/bam/sample.bam",
-  "Quality.bamIndex": "REPLACE/smallest/bam/sample.bam.bai",
-  "Quality.outDir": "/path/to/anotherDir/",
-  "Quality.refFasta": "REPLACE/smallest/fasta/chr.fasta",
-  "Quality.refDict": "REPLACE/smallest/fasta/chr.dict",
-  "Quality.targetBed": "REPLACE/smallest/bed/test.bed"
+  "Quality.bam": "REPLACE_TESTDATA/smallest/bam/sample.bam",
+  "Quality.bamIndex": "REPLACE_TESTDATA/smallest/bam/sample.bam.bai",
+  "Quality.outDir": "PYTEST_BASETEMP/Quality_smalltest/out-cromwell",
+  "Quality.refFasta": "REPLACE_TESTDATA/smallest/fasta/chr.fa",
+  "Quality.refDict": "REPLACE_TESTDATA/smallest/fasta/chr.dict",
+  "Quality.targetBed": "REPLACE_TESTDATA/smallest/bed/test.bed"
 }
