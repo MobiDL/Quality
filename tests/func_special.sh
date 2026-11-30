@@ -16,15 +16,14 @@ run_wdl() {
 	#       (similar to when somebody else is running pipeline)
 	#OLD_PATH=$PATH && PATH="/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin"  # Minimal PATH
 
-	# Activate Cromwell Conda/Mamba env:
-	source /etc/profile.d/conda.sh && conda activate cromwell
-	#source /home/felix/.local/share/mamba/etc/profile.d/mamba.sh && mamba activate cromwell
-
-	# Should give in PATH:
-	# - cww.sh
-	# - womtool
-	# - cromwell.jar in 'share/cromwell'
-
+	# Activate a Conda/Mamba env to add to PATH:
+	# -> cww.sh
+	# -> cromwell-90.jar in 'share/cromwell'
+	# -> womtool-90.jar in 'share/cromwell'
+	# -> womtool exe (runner made from womtool jar)
+	#
+	source /etc/profile.d/conda.sh && conda activate WDLtests
+	#source /home/felix/.local/share/mamba/etc/profile.d/mamba.sh && mamba activate WDLtests
 
 	# Actually run pipeline:
 	cww.sh \
