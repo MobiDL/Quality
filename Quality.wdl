@@ -1,5 +1,6 @@
 version 1.0
 
+import "modules/GATK4.wdl" as runGatk
 import "modules/samtools.wdl" as runSamtools
 import "modules/bedtools.wdl" as runBedtools
 
@@ -47,6 +48,39 @@ workflow Quality {
         ## covreport
         String? covReportDir
         File? geneFile
+    }
+
+    # collectHsMetrics only support 'GATK intervals' as input (not BED)
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget {
+        input:
+            threads = cpuLow,
+            memory = memoryLow,
+            outputPath = outDir,
+            refDict = refDict,
+            bed = targetBed
+    }
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListBait {
+        input:
+            threads = cpuLow,
+            memory = memoryLow,
+            outputPath = outDir,
+            bait = true,
+            refDict = refDict,
+            bed = baitBed
+    }
+
+    call runGatk.collectHsMetrics {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            refFasta = refFasta,
+            refFai = refFai,
+            bamIndex = bamIndex,
+            bam = bam,
+            baitIntervals = bedToPicardIntervalListBait.picardIntervals,
+            targetIntervals = bedToPicardIntervalListTarget.picardIntervals
     }
 
     call runSamtools.bedcov {
