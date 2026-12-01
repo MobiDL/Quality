@@ -56,6 +56,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryLow,
             outputPath = outDir,
+            subdir = "intervals",
             refDict = refDict,
             bed = targetBed
     }
@@ -64,6 +65,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryLow,
             outputPath = outDir,
+            subdir = "intervals",
             bait = true,
             refDict = refDict,
             bed = baitBed
@@ -75,6 +77,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "PicardQualityDir",
             refFasta = refFasta,
             refFai = refFai,
             bamIndex = bamIndex,
@@ -89,6 +92,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             intervalBedFile = targetBed,
             bam = bam,
             bamIndex = bamIndex,
@@ -101,6 +105,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
 
@@ -110,6 +115,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
 
