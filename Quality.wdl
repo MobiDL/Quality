@@ -114,7 +114,10 @@ workflow Quality {
     }
 
     output {
+        File gatkCollectHsMetrics = collectHsMetrics.outputFile
         File samtoolsBedcov = bedcov.outputBedcov
+        File bedtoolsComputeCoverage = computeCoverage.outputFile
+        File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
     }
 
 }
