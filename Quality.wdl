@@ -48,9 +48,9 @@ workflow Quality {
         String idList = "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160"
 
         ## covreport
-        String covReportJar
-        String covReportDir
-        File geneFile
+        String? covReportJar
+        String? covReportDir
+        File? geneFile
     }
 
     call runSambamba.flagstat {
@@ -158,20 +158,6 @@ workflow Quality {
             bedCovFile = bedcov.outputBedcov
     }
 
-    call runUtilities.covReport {
-        input:
-            threads = cpuLow,
-            memory = memoryLow,
-            name = sample,
-            outputPath = outDir,
-            subdir = "coverage",
-            covReportDir = covReportDir,
-            bam = bam,
-            bamIndex = bamIndex,
-            genomeVersion = genomeVersion,
-            geneFile = geneFile
-    }
-
     output {
         File sambambaFlagstat = flagstat.outputFile
         File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
@@ -188,7 +174,6 @@ workflow Quality {
         File samtoolsBedcov = bedcov.outputBedcov
         File bedtoolsComputeCoverage = computeCoverage.outputFile
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
-        File? utilitiesCovReport = covReport.outputFile
     }
 
 }
