@@ -16,6 +16,7 @@
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/smalltest_hs_metrics.txt
       #md5sum: Cannot checksum cuz date inside file
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_genomecov.tsv
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_poor_coverage.tsv
       md5sum: ee2b6d0aeddd87fe6c6f69c6a1d00dd6
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_bedcov.bed
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.bed

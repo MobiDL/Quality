@@ -126,6 +126,18 @@ workflow Quality {
             bam = bam
     }
 
+    call runBedtools.computePoorCoverage {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            genomeVersion = genomeVersion,
+            bedToolsSmallInterval = bedToolsSmallInterval,
+            genomecovFile = computeGenomecov.outputFile
+    }
+
     call runSamtools.bedcov {
         input:
             threads = cpuLow,
