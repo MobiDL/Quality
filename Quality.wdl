@@ -112,6 +112,19 @@ workflow Quality {
             targetIntervals = bedToPicardIntervalListTarget.picardIntervals
     }
 
+    call runBedtools.computeGenomecov {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            intervalBedFile = targetBed,
+            bedtoolsLowCoverage = bedtoolsLowCoverage,
+            bamIndex = bamIndex,
+            bam = bam
+    }
+
     call runSamtools.bedcov {
         input:
             threads = cpuLow,
@@ -171,6 +184,7 @@ workflow Quality {
         File gatkCollectMultipleMetricsQualityDistributionMetricsTxt = collectMultipleMetrics.qualityDistributionMetricsTxt
         File gatkCollectMultipleMetricsQualityDistributionMetricsPdf = collectMultipleMetrics.qualityDistributionMetricsPdf
         File gatkCollectHsMetrics = collectHsMetrics.outputFile
+        File bedtoolsComputeGenomecov = computeGenomecov.outputFile
         File samtoolsBedcov = bedcov.outputBedcov
         File bedtoolsComputeCoverage = computeCoverage.outputFile
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
