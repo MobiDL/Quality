@@ -50,6 +50,18 @@ workflow Quality {
         File? geneFile
     }
 
+    call runGatk.collectMultipleMetrics {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "PicardQualityDir",
+            refFasta = refFasta,
+            bamIndex = bamIndex,
+            bam = bam
+    }
+
     # collectHsMetrics only support 'GATK intervals' as input (not BED)
     call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget {
         input:
@@ -120,6 +132,15 @@ workflow Quality {
     }
 
     output {
+        File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
+        File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsTxt = collectMultipleMetrics.baseDistributionByCycleMetricsTxt
+        File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsPdf = collectMultipleMetrics.baseDistributionByCycleMetricsPdf
+        File gatkCollectMultipleMetricsInsertSizeMetricsTxt = collectMultipleMetrics.insertSizeMetricsTxt
+        File gatkCollectMultipleMetricsInsertSizeMetricsPdf = collectMultipleMetrics.insertSizeMetricsPdf
+        File gatkCollectMultipleMetricsQualityByCycleMetricsTxt = collectMultipleMetrics.qualityByCycleMetricsTxt
+        File gatkCollectMultipleMetricsQualityByCycleMetricsPdf = collectMultipleMetrics.qualityByCycleMetricsPdf
+        File gatkCollectMultipleMetricsQualityDistributionMetricsTxt = collectMultipleMetrics.qualityDistributionMetricsTxt
+        File gatkCollectMultipleMetricsQualityDistributionMetricsPdf = collectMultipleMetrics.qualityDistributionMetricsPdf
         File gatkCollectHsMetrics = collectHsMetrics.outputFile
         File samtoolsBedcov = bedcov.outputBedcov
         File bedtoolsComputeCoverage = computeCoverage.outputFile
