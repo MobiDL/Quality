@@ -3,6 +3,7 @@ version 1.0
 import "modules/GATK4.wdl" as runGatk
 import "modules/samtools.wdl" as runSamtools
 import "modules/bedtools.wdl" as runBedtools
+import "modules/utilities.wdl" as runUtilities
 
 workflow Quality {
     meta {
@@ -46,8 +47,9 @@ workflow Quality {
         String idList = "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160"
 
         ## covreport
-        String? covReportDir
-        File? geneFile
+        String covReportJar
+        String covReportDir
+        File geneFile
     }
 
     call runGatk.collectMultipleMetrics {
@@ -131,6 +133,20 @@ workflow Quality {
             bedCovFile = bedcov.outputBedcov
     }
 
+    call runUtilities.covReport {
+        input:
+            threads = cpuLow,
+            memory = memoryLow,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            covReportDir = covReportDir,
+            bam = bam,
+            bamIndex = bamIndex,
+            genomeVersion = genomeVersion,
+            geneFile = geneFile
+    }
+
     output {
         File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
         File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsTxt = collectMultipleMetrics.baseDistributionByCycleMetricsTxt
@@ -145,6 +161,7 @@ workflow Quality {
         File samtoolsBedcov = bedcov.outputBedcov
         File bedtoolsComputeCoverage = computeCoverage.outputFile
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
+        File? utilitiesCovReport = covReport.outputFile
     }
 
 }
