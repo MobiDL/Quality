@@ -184,6 +184,7 @@ workflow Quality {
         File gatkCollectMultipleMetricsQualityDistributionMetricsPdf = collectMultipleMetrics.qualityDistributionMetricsPdf
         File gatkCollectHsMetrics = collectHsMetrics.outputFile
         File bedtoolsComputeGenomecov = computeGenomecov.outputFile
+        File bedtoolsPoorCoverage = computePoorCoverage.outputFile
         File samtoolsBedcov = bedcov.outputBedcov
         File bedtoolsComputeCoverage = computeCoverage.outputFile
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
