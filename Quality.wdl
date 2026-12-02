@@ -72,6 +72,7 @@ workflow Quality {
             outputPath = outDir,
             subdir = "PicardQualityDir",
             refFasta = refFasta,
+            refFai = refFai,
             bamIndex = bamIndex,
             bam = bam
     }
