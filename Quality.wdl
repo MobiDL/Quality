@@ -1,5 +1,6 @@
 version 1.0
 
+import "modules/sambamba.wdl" as runSambamba
 import "modules/GATK4.wdl" as runGatk
 import "modules/samtools.wdl" as runSamtools
 import "modules/bedtools.wdl" as runBedtools
@@ -50,6 +51,17 @@ workflow Quality {
         String covReportJar
         String covReportDir
         File geneFile
+    }
+
+    call runSambamba.flagstat {
+        input:
+            threads = cpuHigh,
+            memory = memoryLow,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            bamIndex = bamIndex,
+            bam = bam
     }
 
     call runGatk.collectMultipleMetrics {
@@ -148,6 +160,7 @@ workflow Quality {
     }
 
     output {
+        File sambambaFlagstat = flagstat.outputFile
         File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
         File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsTxt = collectMultipleMetrics.baseDistributionByCycleMetricsTxt
         File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsPdf = collectMultipleMetrics.baseDistributionByCycleMetricsPdf

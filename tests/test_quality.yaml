@@ -11,6 +11,8 @@
     contains:
       - "workflow finished with status 'Succeeded'"
   files:
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest.flagstat
+      md5sum: 63f50332a6fa8d10bfdcf3276664a1cc
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/smalltest_hs_metrics.txt
       #md5sum: Cannot checksum cuz date inside file
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_bedcov.bed
