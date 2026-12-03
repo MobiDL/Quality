@@ -101,7 +101,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryLow,
             name = sample,
-            outPath = outDir,
+            outputPath = outDir,
             bait = true,
             refDict = refDict,
             bed = baitBed

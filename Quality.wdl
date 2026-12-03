@@ -1,7 +1,10 @@
 version 1.0
 
+import "modules/sambamba.wdl" as runSambamba
+import "modules/GATK4.wdl" as runGatk
 import "modules/samtools.wdl" as runSamtools
 import "modules/bedtools.wdl" as runBedtools
+import "modules/utilities.wdl" as runUtilities
 
 workflow Quality {
     meta {
@@ -45,8 +48,94 @@ workflow Quality {
         String idList = "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160"
 
         ## covreport
+        String? covReportJar
         String? covReportDir
         File? geneFile
+    }
+
+    call runSambamba.flagstat {
+        input:
+            threads = cpuHigh,
+            memory = memoryLow,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            bamIndex = bamIndex,
+            bam = bam
+    }
+
+    call runGatk.collectMultipleMetrics {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "PicardQualityDir",
+            refFasta = refFasta,
+            refFai = refFai,
+            bamIndex = bamIndex,
+            bam = bam
+    }
+
+    # collectHsMetrics only support 'GATK intervals' as input (not BED)
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget {
+        input:
+            threads = cpuLow,
+            memory = memoryLow,
+            outputPath = outDir,
+            subdir = "intervals",
+            refDict = refDict,
+            bed = targetBed
+    }
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListBait {
+        input:
+            threads = cpuLow,
+            memory = memoryLow,
+            outputPath = outDir,
+            subdir = "intervals",
+            bait = true,
+            refDict = refDict,
+            bed = baitBed
+    }
+
+    call runGatk.collectHsMetrics {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "PicardQualityDir",
+            refFasta = refFasta,
+            refFai = refFai,
+            bamIndex = bamIndex,
+            bam = bam,
+            baitIntervals = bedToPicardIntervalListBait.picardIntervals,
+            targetIntervals = bedToPicardIntervalListTarget.picardIntervals
+    }
+
+    call runBedtools.computeGenomecov {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            intervalBedFile = targetBed,
+            bedtoolsLowCoverage = bedtoolsLowCoverage,
+            bamIndex = bamIndex,
+            bam = bam
+    }
+
+    call runBedtools.computePoorCoverage {
+        input:
+            threads = cpuLow,
+            memory = memoryHigh,
+            name = sample,
+            outputPath = outDir,
+            subdir = "coverage",
+            genomeVersion = genomeVersion,
+            bedToolsSmallInterval = bedToolsSmallInterval,
+            genomecovFile = computeGenomecov.outputFile
     }
 
     call runSamtools.bedcov {
@@ -55,6 +144,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             intervalBedFile = targetBed,
             bam = bam,
             bamIndex = bamIndex,
@@ -67,6 +157,7 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
 
@@ -76,11 +167,27 @@ workflow Quality {
             memory = memoryHigh,
             name = sample,
             outputPath = outDir,
+            subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
 
     output {
+        File sambambaFlagstat = flagstat.outputFile
+        File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
+        File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsTxt = collectMultipleMetrics.baseDistributionByCycleMetricsTxt
+        File gatkCollectMultipleMetricsBaseDistributionByCycleMetricsPdf = collectMultipleMetrics.baseDistributionByCycleMetricsPdf
+        File gatkCollectMultipleMetricsInsertSizeMetricsTxt = collectMultipleMetrics.insertSizeMetricsTxt
+        File gatkCollectMultipleMetricsInsertSizeMetricsPdf = collectMultipleMetrics.insertSizeMetricsPdf
+        File gatkCollectMultipleMetricsQualityByCycleMetricsTxt = collectMultipleMetrics.qualityByCycleMetricsTxt
+        File gatkCollectMultipleMetricsQualityByCycleMetricsPdf = collectMultipleMetrics.qualityByCycleMetricsPdf
+        File gatkCollectMultipleMetricsQualityDistributionMetricsTxt = collectMultipleMetrics.qualityDistributionMetricsTxt
+        File gatkCollectMultipleMetricsQualityDistributionMetricsPdf = collectMultipleMetrics.qualityDistributionMetricsPdf
+        File gatkCollectHsMetrics = collectHsMetrics.outputFile
+        File bedtoolsComputeGenomecov = computeGenomecov.outputFile
+        File bedtoolsPoorCoverage = computePoorCoverage.outputFile
         File samtoolsBedcov = bedcov.outputBedcov
+        File bedtoolsComputeCoverage = computeCoverage.outputFile
+        File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
     }
 
 }
