@@ -27,7 +27,7 @@ workflow Quality {
         String sample
         File bam
         File bamIndex
-        String outDir
+        String outputPath
 
         File refFasta
         File refFai = refFasta + ".fai"
@@ -58,7 +58,7 @@ workflow Quality {
             threads = cpuHigh,
             memory = memoryLow,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             bamIndex = bamIndex,
             bam = bam
@@ -69,7 +69,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "PicardQualityDir",
             refFasta = refFasta,
             refFai = refFai,
@@ -82,7 +82,7 @@ workflow Quality {
         input:
             threads = cpuLow,
             memory = memoryLow,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "intervals",
             refDict = refDict,
             bed = targetBed
@@ -91,7 +91,7 @@ workflow Quality {
         input:
             threads = cpuLow,
             memory = memoryLow,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "intervals",
             bait = true,
             refDict = refDict,
@@ -103,7 +103,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "PicardQualityDir",
             refFasta = refFasta,
             refFai = refFai,
@@ -118,7 +118,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             intervalBedFile = targetBed,
             bedtoolsLowCoverage = bedtoolsLowCoverage,
@@ -131,7 +131,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             genomeVersion = genomeVersion,
             bedToolsSmallInterval = bedToolsSmallInterval,
@@ -143,7 +143,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             intervalBedFile = targetBed,
             bam = bam,
@@ -156,7 +156,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
@@ -166,7 +166,7 @@ workflow Quality {
             threads = cpuLow,
             memory = memoryHigh,
             name = sample,
-            outputPath = outDir,
+            outputPath = outputPath,
             subdir = "coverage",
             bedCovFile = bedcov.outputBedcov
     }
