@@ -17,7 +17,6 @@ workflow Quality {
         ## resources
         Int cpuHigh = 24
         Int cpuLow = 1
-        # Int avxCpu
         Int memoryLow = 2500
         Int memoryHigh = 12000
         # memoryLow = scattered tasks =~ mem_per_cpu in HPC or not
