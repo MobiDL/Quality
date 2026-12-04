@@ -5,5 +5,6 @@
   "Quality.outputPath": "PYTEST_BASETEMP/Quality_smalltest/out-cromwell",
   "Quality.refFasta": "REPLACE_TESTDATA/smallest/fasta/chr.fa",
   "Quality.refDict": "REPLACE_TESTDATA/smallest/fasta/chr.dict",
-  "Quality.targetBed": "REPLACE_TESTDATA/smallest/bed/test.bed"
+  "Quality.targetBed": "REPLACE_TESTDATA/smallest/bed/test.bed",
+  "Quality.runCovReport": false
 }
