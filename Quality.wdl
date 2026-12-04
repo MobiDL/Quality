@@ -1,9 +1,9 @@
 version 1.0
 
-import "modules/sambamba.wdl" as runSambamba
 import "modules/GATK4.wdl" as runGatk
-import "modules/samtools.wdl" as runSamtools
 import "modules/bedtools.wdl" as runBedtools
+import "modules/sambamba.wdl" as runSambamba
+import "modules/samtools.wdl" as runSamtools
 import "modules/utilities.wdl" as runUtilities
 
 workflow Quality {
@@ -13,6 +13,7 @@ workflow Quality {
         version: "0.0.1"
         date: "2026-11-26"
     }
+
     input {
         ## resources
         Int cpuHigh = 24
@@ -27,11 +28,9 @@ workflow Quality {
         File bam
         File bamIndex
         String outputPath
-
         File refFasta
         File refFai = refFasta + ".fai"
         File refDict
-
         File targetBed
         File baitBed = targetBed  # Default to 'targetBed'
 
@@ -52,139 +51,127 @@ workflow Quality {
         File geneFile = "ns.txt"
     }
 
-    call runSambamba.flagstat {
-        input:
-            threads = cpuHigh,
-            memory = memoryLow,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            bamIndex = bamIndex,
-            bam = bam
+    call runSambamba.flagstat { input:
+        threads = cpuHigh,
+        memory = memoryLow,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        bamIndex = bamIndex,
+        bam = bam,
     }
 
-    call runGatk.collectMultipleMetrics {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "PicardQualityDir",
-            refFasta = refFasta,
-            refFai = refFai,
-            bamIndex = bamIndex,
-            bam = bam
+    call runGatk.collectMultipleMetrics { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "PicardQualityDir",
+        refFasta = refFasta,
+        refFai = refFai,
+        bamIndex = bamIndex,
+        bam = bam,
     }
 
     # collectHsMetrics only support 'GATK intervals' as input (not BED)
-    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget {
-        input:
-            threads = cpuLow,
-            memory = memoryLow,
-            outputPath = outputPath,
-            subdir = "intervals",
-            refDict = refDict,
-            bed = targetBed
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget { input:
+        threads = cpuLow,
+        memory = memoryLow,
+        outputPath = outputPath,
+        subdir = "intervals",
+        refDict = refDict,
+        bed = targetBed,
     }
-    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListBait {
-        input:
-            threads = cpuLow,
-            memory = memoryLow,
-            outputPath = outputPath,
-            subdir = "intervals",
-            bait = true,
-            refDict = refDict,
-            bed = baitBed
+    call runGatk.bedToPicardIntervalList as bedToPicardIntervalListBait { input:
+        threads = cpuLow,
+        memory = memoryLow,
+        outputPath = outputPath,
+        subdir = "intervals",
+        bait = true,
+        refDict = refDict,
+        bed = baitBed,
     }
 
-    call runGatk.collectHsMetrics {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "PicardQualityDir",
-            refFasta = refFasta,
-            refFai = refFai,
-            bamIndex = bamIndex,
-            bam = bam,
-            baitIntervals = bedToPicardIntervalListBait.picardIntervals,
-            targetIntervals = bedToPicardIntervalListTarget.picardIntervals
+    call runGatk.collectHsMetrics { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "PicardQualityDir",
+        refFasta = refFasta,
+        refFai = refFai,
+        bamIndex = bamIndex,
+        bam = bam,
+        baitIntervals = bedToPicardIntervalListBait.picardIntervals,
+        targetIntervals = bedToPicardIntervalListTarget.picardIntervals,
     }
 
-    call runBedtools.computeGenomecov {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            intervalBedFile = targetBed,
-            bedtoolsLowCoverage = bedtoolsLowCoverage,
-            bamIndex = bamIndex,
-            bam = bam
+    call runBedtools.computeGenomecov { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        intervalBedFile = targetBed,
+        bedtoolsLowCoverage = bedtoolsLowCoverage,
+        bamIndex = bamIndex,
+        bam = bam,
     }
 
-    call runBedtools.computePoorCoverage {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            genomeVersion = genomeVersion,
-            bedToolsSmallInterval = bedToolsSmallInterval,
-            genomecovFile = computeGenomecov.outputFile
+    call runBedtools.computePoorCoverage { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        genomeVersion = genomeVersion,
+        bedToolsSmallInterval = bedToolsSmallInterval,
+        genomecovFile = computeGenomecov.outputFile,
     }
 
-    call runSamtools.bedcov {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            intervalBedFile = targetBed,
-            bam = bam,
-            bamIndex = bamIndex,
-            minCovBamQual = minCovBamQual
+    call runSamtools.bedcov { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        intervalBedFile = targetBed,
+        bam = bam,
+        bamIndex = bamIndex,
+        minCovBamQual = minCovBamQual,
     }
 
-    call runBedtools.computeCoverage {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            bedCovFile = bedcov.outputBedcov
+    call runBedtools.computeCoverage { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        bedCovFile = bedcov.outputBedcov,
     }
 
-    call runBedtools.computeCoverageClamms {
-        input:
-            threads = cpuLow,
-            memory = memoryHigh,
-            name = sample,
-            outputPath = outputPath,
-            subdir = "coverage",
-            bedCovFile = bedcov.outputBedcov
+    call runBedtools.computeCoverageClamms { input:
+        threads = cpuLow,
+        memory = memoryHigh,
+        name = sample,
+        outputPath = outputPath,
+        subdir = "coverage",
+        bedCovFile = bedcov.outputBedcov,
     }
 
     if (runCovReport) {
-        call runUtilities.covReport {
-            input:
-                threads = cpuLow,
-                memory = memoryLow,
-                name = sample,
-                outputPath = outputPath,
-                covReportDir = covReportDir,
-                bam = bam,
-                bamIndex = bamIndex,
-                genomeVersion = genomeVersion,
-                geneFile = geneFile
+        call runUtilities.covReport { input:
+            threads = cpuLow,
+            memory = memoryLow,
+            name = sample,
+            outputPath = outputPath,
+            covReportDir = covReportDir,
+            bam = bam,
+            bamIndex = bamIndex,
+            genomeVersion = genomeVersion,
+            geneFile = geneFile,
         }
     }
-
 
     output {
         File sambambaFlagstat = flagstat.outputFile
