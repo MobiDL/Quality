@@ -205,5 +205,4 @@ workflow Quality {
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
         File? utilitiesCovReport = covReport.outputFile
     }
-
 }
