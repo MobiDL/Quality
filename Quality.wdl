@@ -62,7 +62,7 @@ workflow Quality {
 
         ## covreport
         Boolean runCovReport = true
-        File covReportDir = "/bioinfo/softs/CovReport2"
+        String covReportDir = "/bioinfo/softs/CovReport2"
         File geneFile = "ns.txt"
     }
 
