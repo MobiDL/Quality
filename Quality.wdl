@@ -16,6 +16,7 @@ version 1.0
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 import "modules/GATK4.wdl" as runGatk
+import "modules/bcftools.wdl" as runBcftools
 import "modules/bedtools.wdl" as runBedtools
 import "modules/sambamba.wdl" as runSambamba
 import "modules/samtools.wdl" as runSamtools
@@ -59,6 +60,7 @@ workflow Quality {
 
         ## Identito (default = SNPXplex. rsIDs order here will be maintained)
         String idList = "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160"
+        File? identitoBed  # To perform pileup+call on identito pos
 
         ## covreport
         Boolean runCovReport = true
@@ -188,6 +190,21 @@ workflow Quality {
         }
     }
 
+    if (defined(identitoBed)) {
+        call runBcftools.mpileupCall as mpileupCallIdentito { input:
+            threads = cpuLow,
+            memory = memoryLow,
+            name = sample,
+            suffix = "_identito",
+            outputPath = outputPath,
+            refFai = refFai,
+            refFasta = refFasta,
+            regionsFile = identitoBed,
+            bam = bam,
+            bamIndex = bamIndex,
+        }
+    }
+
     output {
         File sambambaFlagstat = flagstat.outputFile
         File gatkCollectMultipleMetricsalignmentSummaryMetricsTxt = collectMultipleMetrics.alignmentSummaryMetricsTxt
@@ -206,5 +223,6 @@ workflow Quality {
         File bedtoolsComputeCoverage = computeCoverage.outputFile
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
         File? utilitiesCovReport = covReport.outputFile
+        File? bcftoolsMpileupCallIdentito = mpileupCallIdentito.outputVcf
     }
 }
