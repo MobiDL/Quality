@@ -203,6 +203,16 @@ workflow Quality {
             bam = bam,
             bamIndex = bamIndex,
         }
+
+        call runBcftools.GTfromSnpsBed as GTfromSnpsBedIdentito { input:
+            threads = cpuLow,
+            memory = memoryLow,
+            name = sample,
+            outputPath = outputPath,
+            subdir = "PicardQualityDir",
+            snpsBed = identitoBed,
+            vcf = mpileupCallIdentito.outputVcf,
+        }
     }
 
     output {
@@ -224,5 +234,6 @@ workflow Quality {
         File bedtoolsComputeCoverageClamms = computeCoverageClamms.outputFile
         File? utilitiesCovReport = covReport.outputFile
         File? bcftoolsMpileupCallIdentito = mpileupCallIdentito.outputVcf
+        File? bcftoolsGTfromSnpsBedIdentito = GTfromSnpsBedIdentito.outputFile
     }
 }

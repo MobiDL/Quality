@@ -27,3 +27,5 @@
       #md5sum: Cannot checksum a PDF
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_identito.vcf
       #md5sum: Cannot checksum a VCF
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/Identito_mqc.tsv
+      md5sum: ec9172c06bb7f57c5f3e3f4ec526790a
