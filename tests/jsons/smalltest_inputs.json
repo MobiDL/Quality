@@ -6,5 +6,6 @@
   "Quality.refFasta": "REPLACE_TESTDATA/smallest/fasta/chr.fa",
   "Quality.refDict": "REPLACE_TESTDATA/smallest/fasta/chr.dict",
   "Quality.targetBed": "REPLACE_TESTDATA/smallest/bed/test.bed",
+  "Quality.identitoBed": "REPLACE_TESTDATA/smallest/bed/snps.bed",
   "Quality.runCovReport": false
 }

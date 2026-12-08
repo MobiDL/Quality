@@ -24,4 +24,8 @@
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.tsv
       md5sum: 7624186cd1186d07879437ff043a284f
     - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_covreport.pdf
-      #md5sum: covReport outFile is a PDF
+      #md5sum: Cannot checksum a PDF
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_identito.vcf
+      #md5sum: Cannot checksum a VCF
+    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/Identito_mqc.tsv
+      md5sum: ec9172c06bb7f57c5f3e3f4ec526790a
