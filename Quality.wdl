@@ -164,6 +164,7 @@ workflow Quality {
             name = sample,
             suffix = "_identito",
             outputPath = outputPath,
+            subdir = "PicardQualityDir",
             refFai = refFai,
             refFasta = refFasta,
             regionsFile = identitoBed,
