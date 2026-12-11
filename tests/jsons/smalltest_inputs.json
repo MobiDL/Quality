@@ -1,11 +1,11 @@
 {
   "Quality.sample": "smalltest",
-  "Quality.bam": "REPLACE_TESTDATA/smallest/bam/sample.bam",
-  "Quality.bamIndex": "REPLACE_TESTDATA/smallest/bam/sample.bam.bai",
-  "Quality.outputPath": "PYTEST_BASETEMP/Quality_smalltest/out-cromwell",
-  "Quality.refFasta": "REPLACE_TESTDATA/smallest/fasta/chr.fa",
-  "Quality.refDict": "REPLACE_TESTDATA/smallest/fasta/chr.dict",
-  "Quality.targetBed": "REPLACE_TESTDATA/smallest/bed/test.bed",
-  "Quality.identitoBed": "REPLACE_TESTDATA/smallest/bed/snps.bed",
+  "Quality.bam": "tests_dataset/smallest/bam/sample.bam",
+  "Quality.bamIndex": "tests_dataset/smallest/bam/sample.bam.bai",
+  "Quality.outputPath": "Quality_smalltest/out-cromwell",
+  "Quality.refFasta": "tests_dataset/smallest/fasta/chr.fa",
+  "Quality.refDict": "tests_dataset/smallest/fasta/chr.dict",
+  "Quality.targetBed": "tests_dataset/smallest/bed/test.bed",
+  "Quality.identitoBed": "tests_dataset/smallest/bed/snps.bed",
   "Quality.runCovReport": false
 }
