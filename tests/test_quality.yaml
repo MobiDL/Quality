@@ -11,21 +11,21 @@
     contains:
       - "workflow finished with status 'Succeeded'"
   files:
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest.flagstat
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest.flagstat
       md5sum: 63f50332a6fa8d10bfdcf3276664a1cc
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/smalltest_hs_metrics.txt
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/PicardQualityDir/smalltest_hs_metrics.txt
       #md5sum: Cannot checksum cuz date inside file
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_genomecov.tsv
-      md5sum: ee2b6d0aeddd87fe6c6f69c6a1d00dd6
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_poor_coverage.tsv
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_bedcov.bed
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.bed
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_genomecov.tsv
+      md5sum: c8490cc9e6e874ab16baaabe73ad8da8
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_poor_coverage.tsv
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_bedcov.bed
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.bed
       md5sum: 41406f88a4669895aff1874e3a2fede5
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.tsv
-      md5sum: 7624186cd1186d07879437ff043a284f
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_covreport.pdf
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_coverage.tsv
+      md5sum: 3d5571c513c835a041dde7dfff7c5ce3
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/coverage/smalltest_covreport.pdf
       #md5sum: Cannot checksum a PDF
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/coverage/smalltest_identito.vcf
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/PicardQualityDir/smalltest_identito.vcf
       #md5sum: Cannot checksum a VCF
-    - path: PYTEST_BASETEMP/Quality_smalltest/out-cromwell/PicardQualityDir/Identito_mqc.tsv
+    - path: /scratch/tests_wdl/Quality_smalltest/out-cromwell/PicardQualityDir/Identito_mqc.tsv
       md5sum: ec9172c06bb7f57c5f3e3f4ec526790a

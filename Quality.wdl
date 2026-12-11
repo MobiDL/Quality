@@ -31,14 +31,6 @@ workflow Quality {
     }
 
     input {
-        ## resources
-        Int cpuHigh = 24
-        Int cpuLow = 1
-        Int memoryLow = 2500
-        Int memoryHigh = 12000
-        # memoryLow = scattered tasks =~ mem_per_cpu in HPC or not
-        # memoryHigh = one cpu tasks => high mem ex 10Gb
-
         ## Global
         String sample
         File bam
@@ -68,8 +60,6 @@ workflow Quality {
     }
 
     call runSambamba.flagstat { input:
-        threads = cpuHigh,
-        memory = memoryLow,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -78,8 +68,6 @@ workflow Quality {
     }
 
     call runGatk.collectMultipleMetrics { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "PicardQualityDir",
@@ -91,16 +79,12 @@ workflow Quality {
 
     # collectHsMetrics only support 'GATK intervals' as input (not BED)
     call runGatk.bedToPicardIntervalList as bedToPicardIntervalListTarget { input:
-        threads = cpuLow,
-        memory = memoryLow,
         outputPath = outputPath,
         subdir = "intervals",
         refDict = refDict,
         bed = targetBed,
     }
     call runGatk.bedToPicardIntervalList as bedToPicardIntervalListBait { input:
-        threads = cpuLow,
-        memory = memoryLow,
         outputPath = outputPath,
         subdir = "intervals",
         bait = true,
@@ -109,8 +93,6 @@ workflow Quality {
     }
 
     call runGatk.collectHsMetrics { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "PicardQualityDir",
@@ -123,8 +105,6 @@ workflow Quality {
     }
 
     call runBedtools.computeGenomecov { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -135,8 +115,6 @@ workflow Quality {
     }
 
     call runBedtools.computePoorCoverage { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -146,8 +124,6 @@ workflow Quality {
     }
 
     call runSamtools.bedcov { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -158,8 +134,6 @@ workflow Quality {
     }
 
     call runBedtools.computeCoverage { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -167,8 +141,6 @@ workflow Quality {
     }
 
     call runBedtools.computeCoverageClamms { input:
-        threads = cpuLow,
-        memory = memoryHigh,
         name = sample,
         outputPath = outputPath,
         subdir = "coverage",
@@ -177,8 +149,6 @@ workflow Quality {
 
     if (runCovReport) {
         call runUtilities.covReport { input:
-            threads = cpuLow,
-            memory = memoryLow,
             name = sample,
             outputPath = outputPath,
             covReportDir = covReportDir,
@@ -191,11 +161,10 @@ workflow Quality {
 
     if (defined(identitoBed)) {
         call runBcftools.mpileupCall as mpileupCallIdentito { input:
-            threads = cpuLow,
-            memory = memoryLow,
             name = sample,
             suffix = "_identito",
             outputPath = outputPath,
+            subdir = "PicardQualityDir",
             refFai = refFai,
             refFasta = refFasta,
             regionsFile = identitoBed,
@@ -204,8 +173,6 @@ workflow Quality {
         }
 
         call runBcftools.GTfromSnpsBed as GTfromSnpsBedIdentito { input:
-            threads = cpuLow,
-            memory = memoryLow,
             name = sample,
             outputPath = outputPath,
             subdir = "PicardQualityDir",
