@@ -4,3 +4,6 @@
 [submodule "modules"]
 	path = modules
 	url = https://github.com/MobiDL/modules.git
+[submodule "tests_dataset"]
+	path = tests_dataset
+	url = https://github.com/MobiDL/tests_dataset
