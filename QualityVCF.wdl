@@ -17,7 +17,7 @@ version 1.0
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 import "modules/bcftools.wdl" as runBcftools
 
-workflow Quality {
+workflow QualityVCF {
     meta {
         author: "Felix VANDERMEEREN"
         email: "felix.vandermeeren(at)chu-montpellier.fr"

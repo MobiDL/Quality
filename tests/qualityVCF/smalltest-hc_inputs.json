@@ -1,7 +1,7 @@
 {
-  "Quality.sample": "smalltest",
-  "Quality.vcf": "tests_dataset/smallest/vcf/hc.vcf.gz",
-  "Quality.vcSuffix": ".hc",
-  "Quality.idList": "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160",
-  "Quality.outputPath": "QualityVCF_smalltest_HC/out-cromwell"
+  "QualityVCF.sample": "smalltest",
+  "QualityVCF.vcf": "tests_dataset/smallest/vcf/hc.vcf.gz",
+  "QualityVCF.vcSuffix": ".hc",
+  "QualityVCF.idList": "rs11702450,rs843345,rs1058018,rs8017,rs3738494,rs1065483,rs2839181,rs11059924,rs2075144,rs6795772,rs456261,rs1131620,rs2231926,rs352169,rs3739160",
+  "QualityVCF.outputPath": "QualityVCF_smalltest_HC/out-cromwell"
 }
