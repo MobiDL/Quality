@@ -1,12 +1,30 @@
 ## WARNING: md5 of EMPTY file = d41d8cd98f00b204e9800998ecf8427e
 
 
+- name: Quality WDL syntax
+  tags:
+    - syntax
+    - quality
+    - wdl
+  command: womtool validate Quality.wdl
+  stdout:
+    contains:
+      - "Success!"
+
+- name: Quality sprocket syntax
+  tags:
+    - syntax
+    - quality
+    - sprocket
+  command: sprocket check --lint --hide-warnings Quality.wdl
+  exit_code: 0
+
 - name: Quality smalltest
   # Overall runtime : XXX min
   tags:
     - wf_level
     - smalltest
-  command: nohup bash -c "source tests/func_special.sh && run_wdl Quality.wdl tests/jsons/smalltest_inputs.json"
+  command: nohup bash -c "source tests/func_special.sh && run_wdl Quality.wdl tests/quality/smalltest_inputs.json"
   stdout:
     contains:
       - "workflow finished with status 'Succeeded'"

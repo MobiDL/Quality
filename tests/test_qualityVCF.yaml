@@ -1,0 +1,50 @@
+## WARNING: md5 of EMPTY file = d41d8cd98f00b204e9800998ecf8427e
+
+
+- name: QualityVCF WDL syntax
+  tags:
+    - syntax
+    - qualityVCF
+    - wdl
+  command: womtool validate QualityVCF.wdl
+  stdout:
+    contains:
+      - "Success!"
+
+- name: QualityVCF sprocket syntax
+  tags:
+    - syntax
+    - qualityVCF
+    - sprocket
+  command: sprocket check --lint --hide-warnings QualityVCF.wdl
+  exit_code: 0
+
+- name: QualityVCF smalltest HC
+  # Overall runtime : XXX min
+  tags:
+    - wf_level
+    - smalltest
+    - hc
+  command: nohup bash -c "source tests/func_special.sh && run_wdl QualityVCF.wdl tests/qualityVCF/smalltest-hc_inputs.json"
+  stdout:
+    contains:
+      - "workflow finished with status 'Succeeded'"
+  files:
+    - path: /scratch/tests_wdl/QualityVCF_smalltest_HC/out-cromwell/PicardQualityDir/smalltest.hc.stats.txt
+      #md5sum: Cannot checkum because cromwell-exec dirname in file
+    - path: /scratch/tests_wdl/QualityVCF_smalltest_HC/out-cromwell/PicardQualityDir/Identito_mqc.tsv
+      md5sum: 4a02f3cb93e13c90e9c5c477f99974d1
+
+- name: QualityVCF smalltest DV
+  # Overall runtime : XXX min
+  tags:
+    - wf_level
+    - smalltest
+    - dv
+  command: nohup bash -c "source tests/func_special.sh && run_wdl QualityVCF.wdl tests/qualityVCF/smalltest-dv_inputs.json"
+  stdout:
+    contains:
+      - "workflow finished with status 'Succeeded'"
+  files:
+    - path: /scratch/tests_wdl/QualityVCF_smalltest_DV/out-cromwell/PicardQualityDir/smalltest.dv.stats.txt
+      #md5sum: Cannot checkum because cromwell-exec dirname in file
