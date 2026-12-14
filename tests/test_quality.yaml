@@ -1,6 +1,24 @@
 ## WARNING: md5 of EMPTY file = d41d8cd98f00b204e9800998ecf8427e
 
 
+- name: Quality WDL syntax
+  tags:
+    - syntax
+    - quality
+    - wdl
+  command: womtool validate Quality.wdl
+  stdout:
+    contains:
+      - "Success!"
+
+- name: Quality sprocket syntax
+  tags:
+    - syntax
+    - quality
+    - sprocket
+  command: sprocket check --lint --hide-warnings Quality.wdl
+  exit_code: 0
+
 - name: Quality smalltest
   # Overall runtime : XXX min
   tags:
