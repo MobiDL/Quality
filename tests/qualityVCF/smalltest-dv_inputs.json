@@ -1,0 +1,6 @@
+{
+  "Quality.sample": "smalltest",
+  "Quality.vcf": "tests_dataset/smallest/vcf/dv.vcf.gz",
+  "Quality.vcSuffix": ".dv",
+  "Quality.outputPath": "QualityVCF_smalltest_DV/out-cromwell"
+}
