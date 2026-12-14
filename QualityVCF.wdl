@@ -52,7 +52,7 @@ workflow Quality {
             outputPath = outputPath,
             subdir = "PicardQualityDir",
             idList = select_first([idList]),
-            vcf = vcf
+            vcf = vcf,
         }
     }
 
