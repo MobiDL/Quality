@@ -9,6 +9,8 @@
 WDL workflow for computing short-read quality metrics.
 It is designed to be modular, reproducible, and optimized for use in clinical settings.
 
+A separate workflow `QualityVCF` exist also to compute metrics on VCF file (for now, only "bcftools stats" + optional identito-vigilance)
+
 ---
 
 ## 🛠️ Requirements
